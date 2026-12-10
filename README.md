@@ -1,0 +1,51 @@
+# Inventario de Equipos
+
+Web estática para inventariar equipos que se instalan en distintos lugares.
+Funciona en **GitHub Pages**, sin base de datos SQL: los datos viven en archivos **Excel** dentro de `data/`.
+
+## Etapa actual: acceso de usuarios
+
+- `index.html`: inicio de sesión.
+- `panel.html`: página protegida que muestra el rol y los permisos del usuario.
+- `js/auth.js`: lee `data/usuarios.xlsx` (con SheetJS), verifica la contraseña y maneja la sesión y los permisos.
+- `data/usuarios.xlsx`: hoja `usuarios` con las columnas `usuario | nombre | rol | salt | hash | activo`.
+- `tools/crear_usuario.py`: crea un usuario o le cambia la contraseña.
+
+### Roles
+
+| Rol           | Ver | Agregar | Modificar | Eliminar | Usuarios |
+|---------------|:---:|:-------:|:---------:|:--------:|:--------:|
+| administrador |  ✔  |    ✔    |     ✔     |    ✔     |    ✔     |
+| creador       |  ✔  |    ✔    |     ✔     |          |          |
+| editor        |  ✔  |         |     ✔     |          |          |
+| lector        |  ✔  |         |           |          |          |
+| ingresador    |  ✔  |    ✔    |           |          |          |
+
+El rol **ingresador** solo agrega datos y no puede modificarlos. Los permisos se cambian en `ROLES`, dentro de `js/auth.js`.
+
+### Gestión de usuarios
+
+```bash
+pip install openpyxl
+python tools/crear_usuario.py jperez "Juan Pérez" editor          # genera la contraseña
+python tools/crear_usuario.py admin "Administrador" administrador MiClaveNueva
+```
+
+Para desactivar a un usuario, cambia `activo` a `NO` en el Excel.
+
+## Ejecutar en local
+
+Hay que servir la carpeta desde un servidor, porque abrir el archivo con doble clic no funciona por `fetch`:
+
+```bash
+python -m http.server 8000
+# abrir http://localhost:8000
+```
+
+## Publicar en GitHub Pages
+
+En el repo, ve a Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)`.
+
+## Nota de seguridad
+
+En un sitio estático, la verificación se hace en el navegador. Las contraseñas no están en texto plano (se guardan con PBKDF2-SHA256 y 100.000 iteraciones), pero cualquiera con acceso al repo puede descargar los Excel de `data/`. Por eso conviene usar contraseñas largas y mantener el repo **privado** si los datos son sensibles.

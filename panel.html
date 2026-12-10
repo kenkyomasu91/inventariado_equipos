@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario de Equipos · Panel</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="barra">
+    <strong>Inventario de Equipos</strong>
+    <span id="quien"></span>
+    <button id="salir" class="sec">Cerrar sesión</button>
+  </header>
+
+  <main class="contenido">
+    <h2 id="saludo"></h2>
+    <p>Tu rol: <span id="rol" class="chip"></span></p>
+
+    <h3>Tus permisos</h3>
+    <ul id="permisos" class="permisos"></ul>
+
+    <p class="nota">Las ventanas de inventario se agregarán en la siguiente etapa.</p>
+  </main>
+
+  <script type="module">
+    import { exigirSesion, cerrarSesion, ROLES, PERMISOS, puede } from "./js/auth.js";
+    const s = exigirSesion();
+    if (s) {
+      document.getElementById("quien").textContent = s.usuario;
+      document.getElementById("saludo").textContent = `Hola, ${s.nombre}`;
+      document.getElementById("rol").textContent = ROLES[s.rol].nombre;
+      const ul = document.getElementById("permisos");
+      for (const [clave, texto] of Object.entries(PERMISOS)) {
+        const li = document.createElement("li");
+        const ok = puede(clave, s);
+        li.className = ok ? "si" : "no";
+        li.textContent = `${ok ? "✔" : "✖"} ${texto}`;
+        ul.appendChild(li);
+      }
+    }
+    document.getElementById("salir").onclick = cerrarSesion;
+  </script>
+</body>
+</html>

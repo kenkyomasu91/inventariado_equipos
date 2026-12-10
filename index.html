@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario de Equipos · Ingreso</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body class="login">
+  <main class="tarjeta">
+    <h1>Inventario de Equipos</h1>
+    <p class="sub">Ingresa con tu usuario</p>
+    <form id="form-login" autocomplete="on">
+      <label>Usuario
+        <input id="usuario" name="usuario" required autocomplete="username" autofocus>
+      </label>
+      <label>Contraseña
+        <input id="password" name="password" type="password" required autocomplete="current-password">
+      </label>
+      <button type="submit" id="btn">Ingresar</button>
+      <p id="error" class="error" role="alert"></p>
+    </form>
+  </main>
+
+  <script type="module">
+    import { iniciarSesion, sesionActual } from "./js/auth.js";
+    if (sesionActual()) location.replace("panel.html");
+
+    const form = document.getElementById("form-login");
+    const btn = document.getElementById("btn");
+    const err = document.getElementById("error");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      err.textContent = "";
+      btn.disabled = true; btn.textContent = "Verificando…";
+      try {
+        await iniciarSesion(form.usuario.value, form.password.value);
+        location.href = "panel.html";
+      } catch (ex) {
+        err.textContent = ex.message;
+      } finally {
+        btn.disabled = false; btn.textContent = "Ingresar";
+      }
+    });
+  </script>
+</body>
+</html>
