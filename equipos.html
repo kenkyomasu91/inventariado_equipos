@@ -4,11 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Inventario de Equipos · Registrar equipo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
 <body>
   <header class="barra">
-    <a href="panel.html" class="marca">Inventario de Equipos</a>
+    <a href="panel.html" class="marca">INVENTARIO<span>//</span>EQUIPOS</a>
     <span id="quien"></span>
     <button id="salir" class="sec">Cerrar sesión</button>
   </header>
@@ -21,7 +27,7 @@
     </div>
 
     <div class="aviso" id="aviso-demo">
-      Esta ventana todavía <strong>no guarda datos</strong>. Por ahora solo sirve para revisar los campos.
+      &gt; Los registros se guardan en <strong>equipos.xlsx</strong> (Supabase Storage).
     </div>
 
     <form id="form-equipo" novalidate hidden>
@@ -80,9 +86,24 @@
         <button type="button" id="agregar-comp" class="sec">+ Agregar componente</button>
       </fieldset>
 
-      <!-- 3. Dirección -->
+      <!-- 3. Ubicación -->
       <fieldset class="bloque">
-        <legend>Dirección de instalación</legend>
+        <legend>Ubicación de instalación</legend>
+        <p class="ayuda">Busca la dirección o haz clic en el mapa para marcar dónde queda el equipo. Puedes arrastrar el marcador para ajustarlo.</p>
+        <div class="mapa-herramientas">
+          <input id="buscar-dir" placeholder="Buscar dirección (ej. Av. Granaderos 123, Calama)" aria-label="Buscar dirección">
+          <button type="button" id="btn-buscar" class="sec">Buscar</button>
+          <button type="button" id="btn-gps" class="sec">Mi ubicación</button>
+        </div>
+        <div id="mapa" role="application" aria-label="Mapa para seleccionar la ubicación"></div>
+        <div class="coords">
+          <label>Latitud *
+            <input name="latitud" id="latitud" readonly class="mono" placeholder="Marca en el mapa">
+          </label>
+          <label>Longitud *
+            <input name="longitud" id="longitud" readonly class="mono" placeholder="Marca en el mapa">
+          </label>
+        </div>
         <div class="grilla">
           <label>Cliente / Faena
             <input name="cliente" placeholder="Ej. Casino Planta Norte">
@@ -91,10 +112,10 @@
             <select name="region" id="region" required></select>
           </label>
           <label>Comuna *
-            <input name="comuna" required>
+            <input name="comuna" id="comuna" required>
           </label>
           <label class="doble">Dirección *
-            <input name="direccion" required placeholder="Calle y número">
+            <input name="direccion" id="direccion" required placeholder="Calle y número">
           </label>
           <label>Ubicación interna
             <input name="ubicacion" placeholder="Ej. Acceso principal, comedor 2">
@@ -112,7 +133,7 @@
       <!-- 5. Fotos -->
       <fieldset class="bloque">
         <legend>Fotos</legend>
-        <p class="ayuda">Se pueden seleccionar y previsualizar, pero aún <strong>no se suben</strong> a ningún lado.</p>
+        <p class="ayuda">Por ahora las fotos solo se previsualizan. En el Excel quedan registrados los nombres de los archivos, pero las imágenes todavía no se suben.</p>
         <input type="file" id="fotos" accept="image/*" multiple>
         <div id="previas" class="previas"></div>
       </fieldset>

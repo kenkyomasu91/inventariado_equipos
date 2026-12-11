@@ -4,13 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Inventario de Equipos · Ingreso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
 <body class="login">
   <main class="tarjeta">
-    <h1>Inventario de Equipos</h1>
-    <p class="sub">Ingresa con tu usuario</p>
+    <p class="etiqueta-sistema">[ SISTEMA DE INVENTARIO v1.0 ]</p>
+    <h1 class="glitch" data-text="INVENTARIO//EQUIPOS">INVENTARIO//EQUIPOS</h1>
+    <p class="sub">&gt; identifícate para continuar</p>
     <form id="form-login" autocomplete="on">
       <label>Usuario
         <input id="usuario" name="usuario" required autocomplete="username" autofocus>
@@ -21,6 +25,7 @@
       <button type="submit" id="btn">Ingresar</button>
       <p id="error" class="error" role="alert"></p>
     </form>
+    <p class="pie-login">CONEXIÓN CIFRADA // ACCESO SOLO PERSONAL AUTORIZADO</p>
   </main>
 
   <script type="module">

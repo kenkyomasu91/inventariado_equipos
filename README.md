@@ -6,7 +6,8 @@ Funciona en **GitHub Pages**, sin base de datos SQL: los datos viven en archivos
 ## Etapas
 
 1. Acceso de usuarios (listo)
-2. Registro de equipos: formulario en `equipos.html`, **sin guardado todavía**
+2. Registro de equipos en `equipos.html`, con mapa y guardado en Excel (Supabase Storage)
+3. Rediseño visual con estilo cyberpunk
 
 ## Acceso de usuarios
 
@@ -18,7 +19,16 @@ Funciona en **GitHub Pages**, sin base de datos SQL: los datos viven en archivos
 
 ### Registro de equipos (`equipos.html`)
 
-Incluye datos del equipo (tipo, marca, modelo, serial, código, estado), componentes con serial y cantidad, dirección de instalación (cliente/faena, región, comuna, dirección y ubicación interna), una observación y fotos. Las fotos solo se previsualizan en el navegador. Solo pueden entrar los roles con permiso **agregar**. El botón Guardar valida el formulario y no guarda nada.
+- **Equipo**: tipo, marca, modelo, N° de serie (no se puede repetir), código interno y estado.
+- **Componentes**: nombre, serial y cantidad de cada uno.
+- **Ubicación**: mapa de OpenStreetMap (Leaflet). Se puede buscar la dirección, hacer clic en el mapa o usar "Mi ubicación". Al marcar un punto se completan automáticamente la dirección, la comuna y la región (geocodificación de Nominatim).
+- **Observación** y **fotos**. Las fotos por ahora solo se previsualizan; en el Excel queda el nombre del archivo.
+
+Al guardar, el registro se agrega a `equipos.xlsx` en el bucket privado `inventario` de Supabase Storage. El libro tiene dos hojas:
+- `equipos`: id, fecha_registro, registrado_por, tipo, marca, modelo, serial, codigo, estado, cliente, region, comuna, direccion, ubicacion, latitud, longitud, observacion, fotos
+- `componentes`: equipo_id, nombre, serial, cantidad
+
+Solo pueden entrar los roles con permiso **agregar**.
 
 ### Roles
 
@@ -44,7 +54,7 @@ Para desactivar a un usuario, cambia `activo` a `NO` en el Excel.
 
 ## Supabase
 
-Este repo está vinculado con el proyecto de Supabase **inventariado_equipos** (`https://nflvposmmgybwffqpkee.supabase.co`) mediante la integración de GitHub. La carpeta `supabase/` contiene la configuración que lee esa integración.
+Este repo está vinculado con el proyecto de Supabase **inventariado_equipos** (`https://nflvposmmgybwffqpkee.supabase.co`) mediante la integración de GitHub. La carpeta `supabase/` contiene la configuración y la migración que crea el bucket `inventario` con sus políticas. La URL y la anon key están en `js/config.js`.
 
 ## Ejecutar en local
 
