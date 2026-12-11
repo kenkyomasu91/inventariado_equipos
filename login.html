@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIS//COSAS · Ingresar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body class="login">
+  <main class="tarjeta">
+    <p class="etiqueta-sistema">[ ACCESO SUSCRIPTORES ]</p>
+    <h1 class="glitch" data-text="MIS//COSAS">MIS//COSAS</h1>
+    <p class="sub">&gt; identifícate para continuar</p>
+    <form id="form-login" autocomplete="on">
+      <label>Usuario
+        <input id="usuario" name="usuario" required autocomplete="username" autofocus>
+      </label>
+      <label>Contraseña
+        <input id="password" name="password" type="password" required autocomplete="current-password">
+      </label>
+      <button type="submit" id="btn">Ingresar</button>
+      <p id="error" class="error" role="alert"></p>
+    </form>
+    <p class="volver"><a href="index.html">← Volver</a> · <button type="button" id="btn-invitado" class="enlace">Probar como invitado</button></p>
+  </main>
+
+  <script type="module">
+    import { iniciarSesion, iniciarInvitado, sesionActual } from "./js/auth.js";
+    if (sesionActual()) location.replace("panel.html");
+    document.getElementById("btn-invitado").onclick = () => { iniciarInvitado(); location.href = "panel.html"; };
+
+    const form = document.getElementById("form-login");
+    const btn = document.getElementById("btn");
+    const err = document.getElementById("error");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      err.textContent = "";
+      btn.disabled = true; btn.textContent = "Verificando…";
+      try {
+        await iniciarSesion(form.usuario.value, form.password.value);
+        location.href = "panel.html";
+      } catch (ex) {
+        err.textContent = ex.message;
+      } finally {
+        btn.disabled = false; btn.textContent = "Ingresar";
+      }
+    });
+  </script>
+</body>
+</html>

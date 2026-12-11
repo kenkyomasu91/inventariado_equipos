@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inventario de Equipos · Panel</title>
+  <title>MIS//COSAS · Panel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -11,30 +11,48 @@
 </head>
 <body>
   <header class="barra">
-    <a href="panel.html" class="marca">INVENTARIO<span>//</span>EQUIPOS</a>
+    <a href="panel.html" class="marca">MIS<span>//</span>COSAS</a>
     <span id="quien"></span>
-    <button id="salir" class="sec">Cerrar sesión</button>
+    <button id="salir" class="sec">Salir</button>
   </header>
 
   <main class="contenido">
     <h2 id="saludo"></h2>
-    <p>Tu rol: <span id="rol" class="chip"></span></p>
 
-    <h3>Tus permisos</h3>
-    <ul id="permisos" class="permisos"></ul>
+    <div id="aviso-invitado" class="aviso" hidden>
+      &gt; Estás en <strong>modo invitado</strong>. Todo funciona igual que una cuenta registrada, y tus cosas quedan guardadas para este navegador.
+      Para tenerlas en cualquier dispositivo, pide una suscripción.
+    </div>
 
-    <div class="menu" id="menu"></div>
+    <nav class="accesos" aria-label="Acciones principales">
+      <a href="registrar.html" id="ir-registrar" class="acceso">
+        <span class="num">01</span>
+        <strong>Registrar una cosa</strong>
+        <span>Qué es, dónde está y si se la pasaste a alguien.</span>
+      </a>
+      <a href="mis-cosas.html" class="acceso">
+        <span class="num">02</span>
+        <strong>Ver mis cosas</strong>
+        <span>Busca, filtra y mira en el mapa dónde quedó cada una.</span>
+      </a>
+    </nav>
 
-    <p class="nota">Más ventanas del inventario se agregarán en las siguientes etapas.</p>
+    <section id="seccion-rol">
+      <h3>Tu cuenta</h3>
+      <p>Rol: <span id="rol" class="chip"></span></p>
+      <ul id="permisos" class="permisos"></ul>
+    </section>
   </main>
 
   <script type="module">
     import { exigirSesion, cerrarSesion, ROLES, PERMISOS, puede } from "./js/auth.js";
     const s = exigirSesion();
     if (s) {
-      document.getElementById("quien").textContent = s.usuario;
+      document.getElementById("quien").textContent = s.nombre;
       document.getElementById("saludo").textContent = `Hola, ${s.nombre}`;
       document.getElementById("rol").textContent = ROLES[s.rol].nombre;
+      document.getElementById("aviso-invitado").hidden = s.rol !== "invitado";
+      if (!puede("agregar", s)) document.getElementById("ir-registrar").hidden = true;
       const ul = document.getElementById("permisos");
       for (const [clave, texto] of Object.entries(PERMISOS)) {
         const li = document.createElement("li");
@@ -42,10 +60,6 @@
         li.className = ok ? "si" : "no";
         li.textContent = `${ok ? "✔" : "✖"} ${texto}`;
         ul.appendChild(li);
-      }
-      if (puede("agregar", s)) {
-        document.getElementById("menu").innerHTML =
-          '<a class="boton-link" href="equipos.html">+ Registrar equipo</a>';
       }
     }
     document.getElementById("salir").onclick = cerrarSesion;

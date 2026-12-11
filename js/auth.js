@@ -12,13 +12,14 @@ export const ROLES = {
   editor:        { nombre: "Editor",        permisos: ["ver", "editar"] },
   lector:        { nombre: "Lector",        permisos: ["ver"] },
   ingresador:    { nombre: "Ingresador",    permisos: ["ver", "agregar"] },
+  invitado:      { nombre: "Invitado",      permisos: ["ver", "agregar", "editar"] },
 };
 
 export const PERMISOS = {
-  ver: "Ver inventario",
-  agregar: "Agregar equipos",
-  editar: "Modificar equipos",
-  eliminar: "Eliminar equipos",
+  ver: "Ver mis cosas",
+  agregar: "Registrar cosas",
+  editar: "Modificar registros",
+  eliminar: "Eliminar registros",
   usuarios: "Gestionar usuarios",
 };
 
@@ -62,6 +63,28 @@ export async function iniciarSesion(usuario, password) {
   return sesion;
 }
 
+// Modo invitado: mismo funcionamiento que un usuario registrado, con su propio Excel.
+// El id del invitado se recuerda en este navegador para que vuelva a ver sus cosas.
+const CLAVE_INVITADO = "inv_invitado_id";
+export function iniciarInvitado() {
+  let id = null;
+  try { id = localStorage.getItem(CLAVE_INVITADO); } catch { /* almacenamiento bloqueado */ }
+  if (!id || !/^[a-z0-9]{12}$/.test(id)) {
+    id = [...crypto.getRandomValues(new Uint8Array(12))].map(b => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join("");
+    try { localStorage.setItem(CLAVE_INVITADO, id); } catch { /* sin persistencia */ }
+  }
+  const sesion = { usuario: "invitado", nombre: "Invitado", rol: "invitado", invitadoId: id, inicio: Date.now() };
+  sessionStorage.setItem(CLAVE_SESION, JSON.stringify(sesion));
+  return sesion;
+}
+
+// Ruta del Excel propio de la sesión dentro del bucket.
+export function archivoDeSesion(s = sesionActual()) {
+  if (!s) return null;
+  if (s.rol === "invitado") return `invitados/${s.invitadoId}.xlsx`;
+  return `cosas/${String(s.usuario).toLowerCase().replace(/[^a-z0-9_-]/g, "_")}.xlsx`;
+}
+
 export function sesionActual() {
   try { return JSON.parse(sessionStorage.getItem(CLAVE_SESION)); } catch { return null; }
 }
@@ -78,6 +101,6 @@ export function puede(permiso, sesion = sesionActual()) {
 // Para páginas protegidas: redirige al login si no hay sesión.
 export function exigirSesion() {
   const s = sesionActual();
-  if (!s) location.replace("index.html");
+  if (!s) location.replace("login.html");
   return s;
 }

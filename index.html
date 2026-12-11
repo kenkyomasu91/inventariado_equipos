@@ -3,52 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inventario de Equipos · Ingreso</title>
+  <title>MIS//COSAS · Bienvenido</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
-<body class="login">
-  <main class="tarjeta">
-    <p class="etiqueta-sistema">[ SISTEMA DE INVENTARIO v1.0 ]</p>
-    <h1 class="glitch" data-text="INVENTARIO//EQUIPOS">INVENTARIO//EQUIPOS</h1>
-    <p class="sub">&gt; identifícate para continuar</p>
-    <form id="form-login" autocomplete="on">
-      <label>Usuario
-        <input id="usuario" name="usuario" required autocomplete="username" autofocus>
-      </label>
-      <label>Contraseña
-        <input id="password" name="password" type="password" required autocomplete="current-password">
-      </label>
-      <button type="submit" id="btn">Ingresar</button>
-      <p id="error" class="error" role="alert"></p>
-    </form>
-    <p class="pie-login">CONEXIÓN CIFRADA // ACCESO SOLO PERSONAL AUTORIZADO</p>
+<body class="bienvenida">
+  <main class="hero">
+    <p class="etiqueta-sistema">[ REGISTRO PERSONAL DE OBJETOS ]</p>
+    <h1 class="glitch titulo-hero" data-text="MIS//COSAS">MIS//COSAS</h1>
+
+    <p class="lead">
+      ¿Quieres tener registradas tus cosas, equipos y dispositivos?
+      ¿Saber qué tienes, dónde está o a quién se lo pasaste alguna vez?
+    </p>
+    <p class="lead fuerte">Bienvenido. Aquí puedes registrar todo lo que tienes: solo entra y guarda tus cosas.</p>
+
+    <div class="cta">
+      <a class="boton-link" href="login.html">Ingresar · tengo suscripción</a>
+      <button type="button" id="btn-invitado" class="sec grande">Probar como invitado</button>
+    </div>
+    <p class="nota-invitado">El modo invitado funciona igual que una cuenta registrada. Tus cosas quedan guardadas en este navegador.</p>
+
+    <section class="rasgos" aria-label="Qué puedes hacer">
+      <article>
+        <h2>01 // Registra</h2>
+        <p>Objetos, herramientas, equipos o documentos, con su marca, modelo, serial y fotos.</p>
+      </article>
+      <article>
+        <h2>02 // Ubica</h2>
+        <p>Marca en el mapa dónde está cada cosa y anota el lugar exacto: la bodega, el auto, la caja azul.</p>
+      </article>
+      <article>
+        <h2>03 // Presta</h2>
+        <p>Anota a quién se lo pasaste, cuándo y cuándo te lo devuelve. Se acabó el "¿y quién tenía mi taladro?".</p>
+      </article>
+    </section>
   </main>
 
   <script type="module">
-    import { iniciarSesion, sesionActual } from "./js/auth.js";
+    import { iniciarInvitado, sesionActual } from "./js/auth.js";
     if (sesionActual()) location.replace("panel.html");
-
-    const form = document.getElementById("form-login");
-    const btn = document.getElementById("btn");
-    const err = document.getElementById("error");
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      err.textContent = "";
-      btn.disabled = true; btn.textContent = "Verificando…";
-      try {
-        await iniciarSesion(form.usuario.value, form.password.value);
-        location.href = "panel.html";
-      } catch (ex) {
-        err.textContent = ex.message;
-      } finally {
-        btn.disabled = false; btn.textContent = "Ingresar";
-      }
-    });
+    document.getElementById("btn-invitado").onclick = () => {
+      iniciarInvitado();
+      location.href = "panel.html";
+    };
   </script>
 </body>
 </html>

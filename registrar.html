@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIS//COSAS · Registrar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <a href="panel.html" class="marca">MIS<span>//</span>COSAS</a>
+    <a href="mis-cosas.html" class="enlace-barra">Mis cosas</a>
+    <span id="quien"></span>
+    <button id="salir" class="sec">Salir</button>
+  </header>
+
+  <main class="contenido ancho">
+    <h2>Registrar una cosa</h2>
+
+    <div id="sin-permiso" class="aviso mal" hidden>
+      Tu rol no permite registrar cosas. <a href="panel.html">Volver al panel</a>
+    </div>
+
+    <div class="aviso" id="aviso-demo">
+      &gt; Lo que registres se guarda en <strong>tu propio Excel</strong> (Supabase Storage).
+    </div>
+
+    <form id="form-cosa" novalidate hidden>
+      <!-- 1. Qué es -->
+      <fieldset class="bloque">
+        <legend>¿Qué es?</legend>
+        <div class="grilla">
+          <label class="doble">Nombre *
+            <input name="nombre" required placeholder="Ej. Taladro percutor, notebook del trabajo, casco de bici">
+          </label>
+          <label>Categoría *
+            <select name="categoria" required>
+              <option value="">Selecciona…</option>
+              <option>Electrónica</option>
+              <option>Computación</option>
+              <option>Herramientas</option>
+              <option>Hogar</option>
+              <option>Vehículo y accesorios</option>
+              <option>Deportes</option>
+              <option>Libros</option>
+              <option>Ropa y accesorios</option>
+              <option>Documentos</option>
+              <option>Juegos</option>
+              <option>Otro</option>
+            </select>
+          </label>
+          <label>Marca
+            <input name="marca">
+          </label>
+          <label>Modelo
+            <input name="modelo">
+          </label>
+          <label>N° de serie
+            <input name="serial" class="mono" placeholder="Si tiene">
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- 2. Estado / préstamo -->
+      <fieldset class="bloque">
+        <legend>¿Lo tienes tú?</legend>
+        <div class="grilla">
+          <label>Estado *
+            <select name="estado" id="estado" required>
+              <option>Lo tengo</option>
+              <option>Prestado</option>
+              <option>Regalado</option>
+              <option>Vendido</option>
+              <option>En reparación</option>
+              <option>Perdido</option>
+            </select>
+          </label>
+        </div>
+        <div id="bloque-prestamo" class="grilla" hidden>
+          <label>Se lo pasé a *
+            <input name="prestado_a" id="prestado_a" placeholder="Nombre de la persona o taller">
+          </label>
+          <label>Contacto
+            <input name="contacto" placeholder="Teléfono o correo">
+          </label>
+          <label>Fecha de entrega
+            <input name="fecha_entrega" id="fecha_entrega" type="date">
+          </label>
+          <label id="lbl-devolucion">Devolución esperada
+            <input name="fecha_devolucion" type="date">
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- 3. Dónde está -->
+      <fieldset class="bloque">
+        <legend>¿Dónde está?</legend>
+        <label>Lugar *
+          <input name="lugar" required placeholder="Ej. Casa · bodega, caja azul · auto · oficina, cajón 2">
+        </label>
+        <p class="ayuda">Si quieres, márcalo en el mapa: busca la dirección, haz clic en el mapa o usa tu ubicación. El marcador se puede arrastrar.</p>
+        <div class="mapa-herramientas">
+          <input id="buscar-dir" placeholder="Buscar dirección (ej. Av. Granaderos 123, Calama)" aria-label="Buscar dirección">
+          <button type="button" id="btn-buscar" class="sec">Buscar</button>
+          <button type="button" id="btn-gps" class="sec">Mi ubicación</button>
+          <button type="button" id="btn-quitar-punto" class="sec">Quitar punto</button>
+        </div>
+        <div id="mapa" role="application" aria-label="Mapa para marcar la ubicación"></div>
+        <div class="grilla">
+          <label>Región
+            <select name="region" id="region"></select>
+          </label>
+          <label>Comuna
+            <input name="comuna" id="comuna">
+          </label>
+          <label>Dirección
+            <input name="direccion" id="direccion" placeholder="Calle y número">
+          </label>
+          <label>Latitud
+            <input name="latitud" id="latitud" readonly class="mono" placeholder="—">
+          </label>
+          <label>Longitud
+            <input name="longitud" id="longitud" readonly class="mono" placeholder="—">
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- 4. Partes -->
+      <fieldset class="bloque">
+        <legend>Partes y accesorios</legend>
+        <p class="ayuda">Opcional: cargador, control remoto, baterías, estuche… con su serial si lo tienen.</p>
+        <table class="tabla-comp">
+          <thead>
+            <tr><th>Parte</th><th>N° de serie</th><th>Cant.</th><th></th></tr>
+          </thead>
+          <tbody id="partes"></tbody>
+        </table>
+        <button type="button" id="agregar-parte" class="sec">+ Agregar parte</button>
+      </fieldset>
+
+      <!-- 5. Observación -->
+      <fieldset class="bloque">
+        <legend>Observación</legend>
+        <textarea name="observacion" rows="4" maxlength="1000" placeholder="Estado, detalles, recordatorios…"></textarea>
+        <p class="ayuda"><span id="contador">0</span>/1000</p>
+      </fieldset>
+
+      <!-- 6. Fotos -->
+      <fieldset class="bloque">
+        <legend>Fotos</legend>
+        <p class="ayuda">Por ahora las fotos solo se previsualizan. En el Excel queda el nombre de cada archivo, pero las imágenes todavía no se suben.</p>
+        <input type="file" id="fotos" accept="image/*" multiple>
+        <div id="previas" class="previas"></div>
+      </fieldset>
+
+      <div class="acciones">
+        <button type="reset" class="sec">Limpiar</button>
+        <button type="submit" id="guardar">Guardar</button>
+      </div>
+      <p id="mensaje" class="mensaje" role="status"></p>
+    </form>
+  </main>
+
+  <script type="module" src="js/registrar.js"></script>
+</body>
+</html>

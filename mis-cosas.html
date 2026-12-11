@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIS//COSAS · Mis cosas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <a href="panel.html" class="marca">MIS<span>//</span>COSAS</a>
+    <a href="registrar.html" class="enlace-barra" id="enlace-registrar">+ Registrar</a>
+    <span id="quien"></span>
+    <button id="salir" class="sec">Salir</button>
+  </header>
+
+  <main class="contenido ancho">
+    <h2>Mis cosas</h2>
+
+    <section class="resumen" aria-label="Resumen">
+      <div><strong id="n-total">–</strong><span>registradas</span></div>
+      <div><strong id="n-conmigo">–</strong><span>las tengo yo</span></div>
+      <div class="alerta"><strong id="n-fuera">–</strong><span>prestadas o en reparación</span></div>
+    </section>
+
+    <div class="filtros">
+      <input id="buscar" type="search" placeholder="Buscar por nombre, marca, serial, lugar o persona…" aria-label="Buscar">
+      <select id="filtro-estado" aria-label="Filtrar por estado">
+        <option value="">Todos los estados</option>
+        <option>Lo tengo</option>
+        <option>Prestado</option>
+        <option>Regalado</option>
+        <option>Vendido</option>
+        <option>En reparación</option>
+        <option>Perdido</option>
+      </select>
+    </div>
+
+    <div id="mapa" class="mapa-lista" role="application" aria-label="Mapa de mis cosas"></div>
+
+    <p id="mensaje" class="mensaje izq" role="status">Cargando…</p>
+    <div id="lista" class="lista"></div>
+  </main>
+
+  <script type="module" src="js/mis-cosas.js"></script>
+</body>
+</html>
