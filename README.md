@@ -42,6 +42,10 @@ python tools/crear_usuario.py admin "Administrador" administrador MiClaveNueva
 
 Para desactivar a un usuario, cambia `activo` a `NO` en el Excel.
 
+## Supabase
+
+Este repo está vinculado con el proyecto de Supabase **inventariado_equipos** (`https://nflvposmmgybwffqpkee.supabase.co`) mediante la integración de GitHub. La carpeta `supabase/` contiene la configuración que lee esa integración.
+
 ## Ejecutar en local
 
 Hay que servir la carpeta desde un servidor, porque abrir el archivo con doble clic no funciona por `fetch`:
