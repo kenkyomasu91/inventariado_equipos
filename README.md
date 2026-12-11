@@ -3,13 +3,22 @@
 Web estática para inventariar equipos que se instalan en distintos lugares.
 Funciona en **GitHub Pages**, sin base de datos SQL: los datos viven en archivos **Excel** dentro de `data/`.
 
-## Etapa actual: acceso de usuarios
+## Etapas
+
+1. Acceso de usuarios (listo)
+2. Registro de equipos: formulario en `equipos.html`, **sin guardado todavía**
+
+## Acceso de usuarios
 
 - `index.html`: inicio de sesión.
 - `panel.html`: página protegida que muestra el rol y los permisos del usuario.
 - `js/auth.js`: lee `data/usuarios.xlsx` (con SheetJS), verifica la contraseña y maneja la sesión y los permisos.
 - `data/usuarios.xlsx`: hoja `usuarios` con las columnas `usuario | nombre | rol | salt | hash | activo`.
 - `tools/crear_usuario.py`: crea un usuario o le cambia la contraseña.
+
+### Registro de equipos (`equipos.html`)
+
+Incluye datos del equipo (tipo, marca, modelo, serial, código, estado), componentes con serial y cantidad, dirección de instalación (cliente/faena, región, comuna, dirección y ubicación interna), una observación y fotos. Las fotos solo se previsualizan en el navegador. Solo pueden entrar los roles con permiso **agregar**. El botón Guardar valida el formulario y no guarda nada.
 
 ### Roles
 

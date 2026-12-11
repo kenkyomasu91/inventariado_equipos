@@ -20,7 +20,9 @@
     <h3>Tus permisos</h3>
     <ul id="permisos" class="permisos"></ul>
 
-    <p class="nota">Las ventanas de inventario se agregarán en la siguiente etapa.</p>
+    <div class="menu" id="menu"></div>
+
+    <p class="nota">Más ventanas del inventario se agregarán en las siguientes etapas.</p>
   </main>
 
   <script type="module">
@@ -37,6 +39,10 @@
         li.className = ok ? "si" : "no";
         li.textContent = `${ok ? "✔" : "✖"} ${texto}`;
         ul.appendChild(li);
+      }
+      if (puede("agregar", s)) {
+        document.getElementById("menu").innerHTML =
+          '<a class="boton-link" href="equipos.html">+ Registrar equipo</a>';
       }
     }
     document.getElementById("salir").onclick = cerrarSesion;

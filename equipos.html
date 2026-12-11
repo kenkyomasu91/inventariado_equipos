@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario de Equipos · Registrar equipo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="barra">
+    <a href="panel.html" class="marca">Inventario de Equipos</a>
+    <span id="quien"></span>
+    <button id="salir" class="sec">Cerrar sesión</button>
+  </header>
+
+  <main class="contenido ancho">
+    <h2>Registrar equipo</h2>
+
+    <div id="sin-permiso" class="aviso mal" hidden>
+      Tu rol no tiene permiso para registrar equipos. <a href="panel.html">Volver al panel</a>
+    </div>
+
+    <div class="aviso" id="aviso-demo">
+      Esta ventana todavía <strong>no guarda datos</strong>. Por ahora solo sirve para revisar los campos.
+    </div>
+
+    <form id="form-equipo" novalidate hidden>
+      <!-- 1. Equipo -->
+      <fieldset class="bloque">
+        <legend>Equipo</legend>
+        <div class="grilla">
+          <label>Tipo de equipo *
+            <select name="tipo" required>
+              <option value="">Selecciona…</option>
+              <option>NUC</option>
+              <option>Tablet</option>
+              <option>All in One</option>
+              <option>PDA</option>
+              <option>Control de acceso (huella / tarjeta)</option>
+              <option>Torniquete</option>
+              <option>Barrera vehicular</option>
+              <option>Impresora</option>
+              <option>Switch / Red</option>
+              <option>Otro</option>
+            </select>
+          </label>
+          <label>Marca *
+            <input name="marca" required>
+          </label>
+          <label>Modelo *
+            <input name="modelo" required>
+          </label>
+          <label>N° de serie *
+            <input name="serial" required class="mono">
+          </label>
+          <label>Código interno
+            <input name="codigo" class="mono" placeholder="Opcional">
+          </label>
+          <label>Estado
+            <select name="estado">
+              <option>Por instalar</option>
+              <option>Instalado</option>
+              <option>En reparación</option>
+              <option>De baja</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- 2. Componentes -->
+      <fieldset class="bloque">
+        <legend>Componentes</legend>
+        <p class="ayuda">Partes o accesorios del equipo con su propio serial (cargador, lector, fuente, tarjeta de red…).</p>
+        <table class="tabla-comp">
+          <thead>
+            <tr><th>Componente</th><th>N° de serie</th><th>Cant.</th><th></th></tr>
+          </thead>
+          <tbody id="componentes"></tbody>
+        </table>
+        <button type="button" id="agregar-comp" class="sec">+ Agregar componente</button>
+      </fieldset>
+
+      <!-- 3. Dirección -->
+      <fieldset class="bloque">
+        <legend>Dirección de instalación</legend>
+        <div class="grilla">
+          <label>Cliente / Faena
+            <input name="cliente" placeholder="Ej. Casino Planta Norte">
+          </label>
+          <label>Región *
+            <select name="region" id="region" required></select>
+          </label>
+          <label>Comuna *
+            <input name="comuna" required>
+          </label>
+          <label class="doble">Dirección *
+            <input name="direccion" required placeholder="Calle y número">
+          </label>
+          <label>Ubicación interna
+            <input name="ubicacion" placeholder="Ej. Acceso principal, comedor 2">
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- 4. Observación -->
+      <fieldset class="bloque">
+        <legend>Observación</legend>
+        <textarea name="observacion" rows="4" maxlength="1000" placeholder="Detalles de la instalación, estado del equipo, pendientes…"></textarea>
+        <p class="ayuda"><span id="contador">0</span>/1000</p>
+      </fieldset>
+
+      <!-- 5. Fotos -->
+      <fieldset class="bloque">
+        <legend>Fotos</legend>
+        <p class="ayuda">Se pueden seleccionar y previsualizar, pero aún <strong>no se suben</strong> a ningún lado.</p>
+        <input type="file" id="fotos" accept="image/*" multiple>
+        <div id="previas" class="previas"></div>
+      </fieldset>
+
+      <div class="acciones">
+        <button type="reset" class="sec">Limpiar</button>
+        <button type="submit" id="guardar">Guardar</button>
+      </div>
+      <p id="mensaje" class="mensaje" role="status"></p>
+    </form>
+  </main>
+
+  <script type="module" src="js/equipos.js"></script>
+</body>
+</html>
